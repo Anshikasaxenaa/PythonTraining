@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Task manager</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="page-header">
+      <p class="eyebrow">A little more focus</p>
+      <h1>Your tasks, in one place.</h1>
+      <p class="intro">Make a list, take it one step at a time, and keep moving.</p>
+    </header>
+
+    <section class="task-card" aria-label="Task manager">
+      <form class="task-form" id="task-form">
+        <label class="visually-hidden" for="task-input">New task</label>
+        <input
+          id="task-input"
+          name="task"
+          type="text"
+          maxlength="120"
+          placeholder="What needs to get done?"
+          autocomplete="off"
+          required
+        >
+        <button class="add-button" type="submit">Add task <span aria-hidden="true">＋</span></button>
+      </form>
+
+      <div class="list-toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <button class="clear-button" id="clear-completed" type="button" disabled>Clear completed</button>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+      <p class="empty-state" id="empty-state" role="status"></p>
+      <p class="storage-warning" id="storage-warning" role="status" hidden>Changes could not be saved in this browser.</p>
+
+      <footer class="list-footer">
+        <span id="task-count">0 tasks left</span>
+        <span class="footer-note">Saved on this device</span>
+      </footer>
+    </section>
+
+    <p class="page-note">Small steps add up. You’ve got this.</p>
+  </main>
+</body>
+</html>
